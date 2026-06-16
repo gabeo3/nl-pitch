@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="N&L Consultoria — assessoria jurídico-tributária integrada para PMEs do setor de saúde">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#2E4F36;--accent:#C9A84C;--bg:#F7F6F2;--surface:#ffffff;--text:#1a1a1a;--text-muted:#6b7280;--border:#e5e0d8;--sidebar-w:220px; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:#c5bfb0;border-radius:3px;}
+header{background:var(--primary);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--accent);}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:38px;height:38px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:15px;}
+.logo-text h1{font-size:17px;font-weight:700;}
+.logo-text p{font-size:11px;color:#a8c4ae;margin-top:1px;}
+.header-badge{font-size:11px;background:rgba(201,168,76,0.2);color:var(--accent);padding:5px 12px;border-radius:20px;border:1px solid rgba(201,168,76,0.3);}
+.layout{display:flex;height:calc(100vh - 73px);overflow:hidden;}
+nav{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);padding:24px 0;overflow-y:auto;flex-shrink:0;}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);padding:0 20px 8px;}
+.menu-item{display:flex;align-items:center;gap:10px;padding:11px 20px;cursor:pointer;color:var(--text-muted);font-size:13px;font-weight:500;border-left:3px solid transparent;transition:all .2s;}
+.menu-item:hover{background:#f3f1ec;color:var(--text);}
+.menu-item.active{color:var(--primary);border-left-color:var(--primary);background:#eef3ef;font-weight:600;}
+.menu-icon{font-size:16px;width:20px;text-align:center;}
+.nav-divider{height:1px;background:var(--border);margin:12px 16px;}
+main{flex:1;overflow-y:auto;padding:36px 40px;}
+.section{display:none;animation:fadeSlide .35s ease;}
+.section.active{display:block;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.section-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:8px;}
+.section-title{font-size:26px;font-weight:700;color:var(--primary);margin-bottom:6px;line-height:1.2;}
+.section-sub{font-size:14px;color:var(--text-muted);margin-bottom:28px;line-height:1.6;max-width:560px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07);}
+.card-icon{font-size:22px;margin-bottom:10px;}
+.card-title{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--primary);}
+.card-text{font-size:12px;color:var(--text-muted);line-height:1.6;}
+.quote-block{background:#f0f4f1;border-left:4px solid var(--primary);border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:24px;font-style:italic;color:var(--text-muted);font-size:13px;line-height:1.7;}
+.highlight-box{background:var(--primary);color:#fff;border-radius:12px;padding:24px;margin-bottom:24px;}
+.highlight-box h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.highlight-box p{font-size:13px;color:#a8c4ae;line-height:1.7;}
+.steps{display:flex;gap:0;margin-bottom:24px;}
+.step{flex:1;text-align:center;position:relative;}
+.step:not(:last-child)::after{content:'';position:absolute;top:20px;right:0;width:50%;height:2px;background:var(--border);z-index:0;}
+.step:not(:first-child)::before{content:'';position:absolute;top:20px;left:0;width:50%;height:2px;background:var(--border);z-index:0;}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin:0 auto 10px;position:relative;z-index:1;}
+.step-label{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.step-desc{font-size:11px;color:var(--text-muted);line-height:1.5;padding:0 8px;}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center;}
+.metric-val{font-size:28px;font-weight:700;color:var(--primary);}
+.metric-label{font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.4;}
+.table-compare{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.table-compare th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-weight:600;}
+.table-compare td{padding:10px 16px;border-bottom:1px solid var(--border);}
+.table-compare tr:last-child td{border-bottom:none;}
+.table-compare tr:nth-child(even) td{background:#f9f8f5;}
+.bad{color:#c0392b;}.good{color:var(--primary);font-weight:500;}
+.persona{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;display:flex;gap:16px;}
+.persona-avatar{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.persona-name{font-size:14px;font-weight:600;}
+.persona-role{font-size:12px;color:var(--text-muted);margin-bottom:8px;}
+.persona-quote{font-size:12px;font-style:italic;color:var(--text-muted);border-left:2px solid var(--accent);padding-left:10px;}
+.revenue-bars{display:flex;align-items:flex-end;gap:20px;height:140px;margin-bottom:8px;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.bar{width:100%;border-radius:6px 6px 0 0;}
+.bar-label{font-size:11px;color:var(--text-muted);}
+.bar-val{font-size:12px;font-weight:600;color:var(--primary);}
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-dot{position:absolute;left:-24px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--primary);background:var(--bg);}
+.tl-dot.active-dot{background:var(--accent);border-color:var(--accent);}
+.tl-month{font-size:11px;color:var(--text-muted);margin-bottom:2px;}
+.tl-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.tl-desc{font-size:12px;color:var(--text-muted);line-height:1.5;}
+.tl-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;}
+.badge-active{background:#fdf3e0;color:#a0620a;}
+.badge-plan{background:#f0f0f0;color:#666;}
+.cta-box{background:linear-gradient(135deg,var(--primary) 0%,#1a3321 100%);border-radius:14px;padding:32px;text-align:center;color:#fff;margin-top:8px;}
+.cta-box h3{font-size:20px;font-weight:700;margin-bottom:8px;}
+.cta-box p{font-size:13px;color:#a8c4ae;margin-bottom:20px;}
+.cta-btn{display:inline-block;background:var(--accent);color:var(--primary);font-weight:700;font-size:13px;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;}
+.unit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;}
+.unit-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.unit-name{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.unit-val{font-size:20px;font-weight:700;color:var(--primary);}
+.unit-note{font-size:11px;color:var(--text-muted);margin-top:2px;}
+@media(max-width:768px){
+  .layout{flex-direction:column;height:auto;overflow:visible;}
+  nav{width:100%;border-right:none;border-bottom:1px solid var(--border);padding:12px 0 0;}
+  .nav-label{display:none;}
+  .nav-items{display:flex;overflow-x:auto;padding:0 12px 12px;gap:6px;}
+  .menu-item{flex-shrink:0;border-left:none;border-bottom:3px solid transparent;padding:8px 14px;border-radius:8px;}
+  .menu-item.active{border-left-color:transparent;border-bottom-color:var(--primary);background:#eef3ef;}
+  main{padding:20px 16px;}
+  .metrics{grid-template-columns:repeat(2,1fr);}
+  .steps{flex-direction:column;gap:16px;}
+  .step::after,.step::before{display:none;}
+  .unit-grid{grid-template-columns:1fr;}
+  header{padding:14px 16px;}
+  .header-badge{display:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark">N&amp;L</div>
+    <div class="logo-text"><h1>Nascimento &amp; Lima</h1><p>Consultoria Jurídico-Tributária</p></div>
+  </div>
+  <div class="header-badge">Plano de Negócio — Confidencial</div>
+</header>
+<div class="layout">
+  <nav>
+    <div class="nav-label">Navegação</div>
+    <div class="nav-items" id="navItems">
+      <div class="menu-item active" onclick="show('problema',this)"><span class="menu-icon">⚠️</span> O Problema</div>
+      <div class="menu-item" onclick="show('solucao',this)"><span class="menu-icon">💡</span> A Solução</div>
+      <div class="menu-item" onclick="show('mercado',this)"><span class="menu-icon">🎯</span> Mercado</div>
+      <div class="menu-item" onclick="show('modelo',this)"><span class="menu-icon">💰</span> Modelo</div>
+      <div class="menu-item" onclick="show('roadmap',this)"><span class="menu-icon">🗺️</span> Roadmap</div>
+    </div>
+    <div class="nav-divider"></div>
+    <div style="padding:12px 20px;">
+      <div style="font-size:11px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--primary);display:block;margin-bottom:4px;">Gabriel Nascimento</strong>Legalização · Automação · Tributário Municipal</div>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);line-height:1.6;"><strong style="color:var(--primary);display:block;margin-bottom:4px;">Gabriel Lima</strong>Contencioso · Preventivo · Saúde</div>
+    </div>
+  </nav>
+  <main>
+    <section class="section active" id="problema">
+      <div class="section-eyebrow">O Problema</div>
+      <div class="section-title">PME no Brasil navega sozinha.</div>
+      <div class="section-sub">Pequenas e médias empresas — especialmente do setor de saúde — não têm acesso integrado a assessoria jurídica, regularização societária e habilitação para licitações.</div>
+      <div class="cards">
+        <div class="card"><div class="card-icon">🏥</div><div class="card-title">Setor de saúde sub-assessorado</div><div class="card-text">Clínicas, labs e distribuidoras têm alto risco regulatório (ANVISA, ANS, CFM) mas raramente têm advogado preventivo ativo.</div></div>
+        <div class="card"><div class="card-icon">📋</div><div class="card-title">Licitação trava por burocracia</div><div class="card-text">Empresas perdem editais por pendência fiscal municipal que nem sabem que têm. CNAE errado ou contrato desatualizado elimina da habilitação.</div></div>
+        <div class="card"><div class="card-icon">🔀</div><div class="card-title">Múltiplos prestadores, zero coordenação</div><div class="card-text">Um advogado para contencioso, outro para contratos, uma empresa para licitação. Custo alto, responsabilidade difusa.</div></div>
+      </div>
+      <div class="quote-block">"Meu contador disse que precisava de um advogado para licitar. O advogado disse que precisava de alguém para cuidar da documentação. Fiquei no meio."<br><strong style="font-size:11px;margin-top:6px;display:block;">— Diretora de clínica médica, interior RJ</strong></div>
+      <div class="highlight-box"><h3>O nó do problema</h3><p>Regularização societária, assessoria jurídica preventiva e habilitação para licitação são três serviços distintos — mas são inseparáveis para uma empresa que quer crescer e vender para o governo. Ninguém os entrega juntos para PME.</p></div>
+    </section>
+    <section class="section" id="solucao">
+      <div class="section-eyebrow">A Solução</div>
+      <div class="section-title">Uma contratação. Tudo resolvido.</div>
+      <div class="section-sub">A N&amp;L entrega assessoria jurídico-tributária integrada — do contrato societário ao edital de licitação — com tecnologia própria de rastreamento de pendências municipais.</div>
+      <div class="cards">
+        <div class="card"><div class="card-icon">⚖️</div><div class="card-title">Jurídico preventivo e contencioso</div><div class="card-text">Contratos, compliance, gestão de risco e defesa em processos administrativos. Foco em saúde.</div></div>
+        <div class="card"><div class="card-icon">🏢</div><div class="card-title">Legalização societária automatizada</div><div class="card-text">Constituição, alteração, transformação e dissolução com operação em JUCERJA, JUCESP, JUCEMG e federais.</div></div>
+        <div class="card"><div class="card-icon">🏛️</div><div class="card-title">Habilitação para licitação</div><div class="card-text">Da análise de edital à entrega de documentação. Acompanhamento de recursos e impugnações.</div></div>
+        <div class="card"><div class="card-icon">🗺️</div><div class="card-title">Consulta tributária municipal</div><div class="card-text">Tecnologia própria que mapeia pendências em +30 municípios. Saber antes de perder o edital.</div></div>
+      </div>
+      <div class="section-eyebrow" style="margin-top:8px;">Como funciona</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-label">Diagnóstico</div><div class="step-desc">Auditoria societária, fiscal e de compliance.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-label">Regularização</div><div class="step-desc">Alterações contratuais, pendências municipais, CNAEs corretos.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-label">Proteção contínua</div><div class="step-desc">Retainer mensal com jurídico preventivo ativo.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-label">Expansão</div><div class="step-desc">Habilitação para licitações e novos mercados.</div></div>
+      </div>
+    </section>
+    <section class="section" id="mercado">
+      <div class="section-eyebrow">Mercado e Público</div>
+      <div class="section-title">Oportunidade real, nicho defensável.</div>
+      <div class="section-sub">Canal de entrada via parcerias com contabilidades pequenas — que já têm o relacionamento com as empresas-alvo.</div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val" data-target="28" data-suffix="B">28B</div><div class="metric-label">TAM — mercado jurídico PME Brasil (R$)</div></div>
+        <div class="metric"><div class="metric-val" data-target="1.4" data-suffix="B">1.4B</div><div class="metric-label">SAM — saúde + licitação Sul/Sudeste (R$)</div></div>
+        <div class="metric"><div class="metric-val" data-target="700" data-suffix="K">700K</div><div class="metric-label">SOM — captura realista 3 anos (R$)</div></div>
+      </div>
+      <div class="persona"><div class="persona-avatar">DF</div><div><div class="persona-name">Dr. Fábio — Diretor de Clínica</div><div class="persona-role">42 anos · clínica multiespecialidade · 15 funcionários · Barra Mansa/RJ</div><div class="persona-quote">"Meu contador me disse que preciso de um advogado, mas não sei o que exatamente. Só sei que quero licitar com a prefeitura."</div></div></div>
+      <div class="persona"><div class="persona-avatar">CS</div><div><div class="persona-name">Cláudia — Sócia de Distribuidora de Insumos</div><div class="persona-role">36 anos · ME · 8 funcionários · interior SP</div><div class="persona-quote">"Perdi um edital por uma pendência municipal que nem sabia que tinha. Quero vender pro governo mas sempre aparece algo travando."</div></div></div>
+      <table class="table-compare">
+        <tr><th>Situação atual (sem N&amp;L)</th><th>Com N&amp;L</th></tr>
+        <tr><td class="bad">3+ prestadores diferentes, sem coordenação</td><td class="good">Uma contratação cobre tudo</td></tr>
+        <tr><td class="bad">Descobre pendência municipal na hora do edital</td><td class="good">Monitoramento preventivo em +30 municípios</td></tr>
+        <tr><td class="bad">Contrato social desatualizado, CNAE errado</td><td class="good">Legalização automatizada e revisada</td></tr>
+        <tr><td class="bad">Sem advogado ativo — reage só quando o problema aparece</td><td class="good">Preventivo ativo com retainer mensal</td></tr>
+      </table>
+    </section>
+    <section class="section" id="modelo">
+      <div class="section-eyebrow">Modelo de Negócio</div>
+      <div class="section-title">Receita recorrente com unit economics sólidos.</div>
+      <div class="section-sub">Mix de retainer mensal + projetos. Canal de aquisição via parceiros contábeis com custo de aquisição próximo de zero.</div>
+      <div class="cards">
+        <div class="card"><div class="card-icon">📅</div><div class="card-title">Retainer preventivo</div><div class="card-text">R$ 800–2.000/mês. Assessoria jurídica ativa, monitoramento de compliance e consulta tributária municipal.</div></div>
+        <div class="card"><div class="card-icon">📝</div><div class="card-title">Legalização societária</div><div class="card-text">R$ 600–1.800/projeto. Constituição, alteração, transformação — multi-estado automatizado.</div></div>
+        <div class="card"><div class="card-icon">🏛️</div><div class="card-title">Habilitação para licitação</div><div class="card-text">R$ 1.500–3.500/projeto. Análise de edital, documentação, acompanhamento e recursos.</div></div>
+        <div class="card"><div class="card-icon">💸</div><div class="card-title">Recuperação de crédito</div><div class="card-text">% do crédito recuperado. PER/DCOMP, compensação de ofício. Alto valor, baixo volume.</div></div>
+      </div>
+      <div class="section-eyebrow">Unit Economics</div>
+      <div class="unit-grid">
+        <div class="unit-card"><div class="unit-name">Ticket médio mensal (ARPU)</div><div class="unit-val">R$ 1.400</div><div class="unit-note">mix retainer + projetos mensalizados</div></div>
+        <div class="unit-card"><div class="unit-name">Custo de aquisição (CAC)</div><div class="unit-val">R$ 300</div><div class="unit-note">comissão 1 mês ao contador parceiro</div></div>
+        <div class="unit-card"><div class="unit-name">Lifetime Value (LTV)</div><div class="unit-val">R$ 35.000</div><div class="unit-note">R$ 1.400 × 25 meses (churn 4%)</div></div>
+        <div class="unit-card"><div class="unit-name">Relação LTV:CAC</div><div class="unit-val">117:1</div><div class="unit-note">benchmark saudável: acima de 3:1</div></div>
+      </div>
+      <div class="section-eyebrow">Receita projetada (estimativa)</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;">
+        <div class="revenue-bars">
+          <div class="bar-wrap"><div class="bar-val">R$ 120K</div><div class="bar" style="height:55px;background:var(--primary);opacity:.5;"></div><div class="bar-label">Ano 1</div></div>
+          <div class="bar-wrap"><div class="bar-val">R$ 330K</div><div class="bar" style="height:90px;background:var(--primary);opacity:.75;"></div><div class="bar-label">Ano 2</div></div>
+          <div class="bar-wrap"><div class="bar-val">R$ 650K</div><div class="bar" style="height:130px;background:var(--primary);"></div><div class="bar-label">Ano 3</div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);">Estimativas conservadoras · 12, 32 e 58 clientes ativos · margem bruta ~78%</div>
+      </div>
+    </section>
+    <section class="section" id="roadmap">
+      <div class="section-eyebrow">Próximos Passos</div>
+      <div class="section-title">Do papel ao primeiro cliente.</div>
+      <div class="section-sub">Estrutura leve, crescimento via canal. Os dois sócios operam em paralelo ao emprego atual até o fluxo de caixa sustentar a saída.</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot active-dot"></div><div class="tl-month">Mês 0–1 <span class="tl-badge badge-active">🔄 em andamento</span></div><div class="tl-title">Alinhamento e formalização societária</div><div class="tl-desc">Definir divisão de cotas, modelo de comissão para parceiros e contrato de sociedade.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 1–2 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">5 contabilidades parceiras abordadas</div><div class="tl-desc">Nascimento abre o contato. Proposta de parceria simples e direta.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 2–3 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">Primeiro cliente via parceiro</div><div class="tl-desc">Meta: 1 cliente de legalização + 1 retainer preventivo. Funil rodando.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 4–6 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">Primeiro projeto de licitação entregue</div><div class="tl-desc">Lima lidera com cliente da rede de saúde. Nascimento executa a habilitação documental.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 10–12 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">OAB Nascimento aprovado (47ª edição)</div><div class="tl-desc">Capacidade operacional dobra. Discussão de saída do emprego atual. Projeção: setembro/2026.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 18 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">CTM vira produto comercializado</div><div class="tl-desc">Consulta tributária municipal como add-on recorrente para clientes de licitação.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-month">Mês 36 <span class="tl-badge badge-plan">📅 planejado</span></div><div class="tl-title">50+ clientes · R$ 650K ARR</div><div class="tl-desc">Primeiro colaborador ou correspondente fixo. Pró-labore competitivo para ambos os sócios.</div></div>
+      </div>
+      <div class="cta-box">
+        <h3>Próximo passo: conversa estratégica</h3>
+        <p>Precisamos alinhar três pontos antes de qualquer avanço: divisão societária, modelo de receita por produto e prazo de saída dos empregos atuais.</p>
+        <button class="cta-btn">Vamos conversar →</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  if(id==='mercado')animateCounters();
+}
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=parseFloat(el.dataset.target);
+    const suffix=el.dataset.suffix;
+    const isDecimal=target%1!==0;
+    const duration=1000;
+    const startTime=performance.now();
+    function update(now){
+      const progress=Math.min((now-startTime)/duration,1);
+      const val=target*progress;
+      el.textContent=(isDecimal?val.toFixed(1):Math.round(val))+suffix;
+      if(progress<1)requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+</script>
+</body>
+</html>
